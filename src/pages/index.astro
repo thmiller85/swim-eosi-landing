@@ -1,16 +1,24 @@
 ---
-
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Transformation from '../components/Transformation.astro';
+import Solutions from '../components/Solutions.astro';
+import Timeline from '../components/Timeline.astro';
+import CTASection from '../components/CTASection.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <Header />
+  <Hero
+    title="Stop Cold Calling.<br>Start Closing 1-2 New EOS Clients Monthly."
+    subtitle="You're brilliant at implementing EOS. But spending 20+ hours a week on business development is killing your productivity and passion."
+  />
+  <Transformation />
+  <Solutions />
+  <Timeline />
+  <CTASection />
+  <Footer />
+</BaseLayout>

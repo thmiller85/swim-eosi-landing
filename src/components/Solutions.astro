@@ -1,0 +1,130 @@
+---
+const solutions = [
+  {
+    icon: '🎯',
+    title: 'Laser-Targeted Campaigns',
+    description: 'AI identifies your ideal clients: 10-250 employee companies ready for EOS. No more spray and pray.'
+  },
+  {
+    icon: '🚀',
+    title: 'Multi-Channel Presence',
+    description: 'LinkedIn, Google, Meta - we\'re everywhere your prospects are. Competitors only use one channel.'
+  },
+  {
+    icon: '🤖',
+    title: 'AI-Powered Personalization',
+    description: 'Every message, ad, and landing page speaks directly to your prospect\'s specific industry and pain points.'
+  },
+  {
+    icon: '📊',
+    title: 'Pre-Qualification System',
+    description: 'Only book calls with businesses that need and can afford EOS. No more tire kickers.'
+  },
+  {
+    icon: '📈',
+    title: 'Conversion Optimization',
+    description: 'Landing pages that convert at 15%+. Industry average is 2%. That\'s 7X more leads from the same spend.'
+  },
+  {
+    icon: '⚡',
+    title: 'Speed to Lead',
+    description: 'Automated follow-up within 5 minutes. Studies show this increases conversion by 900%.'
+  }
+];
+---
+
+<section id="solution" class="solution">
+  <div class="container">
+    <h2 class="section-title">The Complete Solution to Your Lead Gen Struggles</h2>
+    <p class="section-subtitle">Everything you need to build a predictable pipeline, done for you</p>
+    <div class="solution-grid">
+      {solutions.map(solution => (
+        <div class="solution-card">
+          <div class="solution-icon">{solution.icon}</div>
+          <h3 class="solution-title">{solution.title}</h3>
+          <p class="solution-desc">{solution.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .solution {
+    padding: 80px 0;
+    background: var(--navy-blue);
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--crisp-white);
+  }
+
+  .section-subtitle {
+    font-family: var(--font-body);
+    font-size: 20px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 50px;
+  }
+
+  .solution-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .solution-card {
+    background: rgba(0, 17, 31, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(26, 140, 183, 0.2);
+    padding: 30px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s ease;
+  }
+
+  .solution-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--azure-blue);
+  }
+
+  .solution-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(90deg, var(--azure-blue), var(--sky-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .solution-title {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--crisp-white);
+  }
+
+  .solution-desc {
+    font-family: var(--font-body);
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .solution-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

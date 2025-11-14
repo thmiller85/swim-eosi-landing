@@ -1,0 +1,123 @@
+---
+const timelineItems = [
+  {
+    number: '1',
+    title: 'Week 1-2: Strategic Setup',
+    description: 'AI analyzes your ideal client profile, builds custom landing pages, launches targeted campaigns across LinkedIn, Google, and Meta.'
+  },
+  {
+    number: '2',
+    title: 'Week 3-4: First Leads Arrive',
+    description: 'Qualified prospects start booking discovery calls. You\'re having 3-5 meaningful conversations with businesses ready for EOS.'
+  },
+  {
+    number: '3',
+    title: 'Week 5-8: Pipeline Building',
+    description: '10-15 qualified leads monthly. Your calendar fills with quality prospects. First new client typically closes here.'
+  },
+  {
+    number: '4',
+    title: 'Week 9-12: Momentum',
+    description: 'System fully optimized. Predictable flow of 15-20 leads monthly. 2-3 new clients closed. ROI proven.'
+  }
+];
+---
+
+<section id="timeline" class="timeline">
+  <div class="container">
+    <h2 class="section-title">Your First 90 Days</h2>
+    <p class="section-subtitle">From struggling to thriving in 12 weeks</p>
+    <div class="timeline-container">
+      {timelineItems.map(item => (
+        <div class="timeline-item">
+          <div class="timeline-marker">{item.number}</div>
+          <div class="timeline-content">
+            <h3 class="timeline-title">{item.title}</h3>
+            <p class="timeline-desc">{item.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    padding: 80px 0;
+    background: var(--dark-navy);
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--crisp-white);
+  }
+
+  .section-subtitle {
+    font-family: var(--font-body);
+    font-size: 20px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 50px;
+  }
+
+  .timeline-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .timeline-item {
+    display: flex;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .timeline-marker {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(90deg, var(--azure-blue), var(--sky-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-navy);
+    font-weight: bold;
+    margin-right: 30px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .timeline-content {
+    flex: 1;
+    background: rgba(0, 17, 31, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(26, 140, 183, 0.2);
+    padding: 25px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+  }
+
+  .timeline-content:hover {
+    border-color: var(--azure-blue);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .timeline-title {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--crisp-white);
+  }
+
+  .timeline-desc {
+    font-family: var(--font-body);
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+  }
+</style>

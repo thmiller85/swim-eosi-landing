@@ -1,0 +1,140 @@
+---
+const testimonials = [
+  {
+    quote: 'I went from dreading Monday morning cold calls to having prospects calling me. 4 new clients in 3 months, and I actually have weekends again.',
+    initials: 'TM',
+    name: 'Tom Martinez',
+    role: 'EOS Implementer, Miami'
+  },
+  {
+    quote: 'The quality of leads is night and day. These businesses actually want EOS, have budget, and close at 3x my old rate. Game changer.',
+    initials: 'JH',
+    name: 'Jennifer Hughes',
+    role: 'Senior EOS Implementer, Seattle'
+  },
+  {
+    quote: 'I was skeptical about digital marketing, but the AI personalization is incredible. Prospects think I wrote each message personally. Closed $180K in new business.',
+    initials: 'RP',
+    name: 'Rick Peterson',
+    role: 'EOS Implementer, Denver'
+  },
+  {
+    quote: 'Finally, someone who understands EOS isn\'t just another consulting service. The messaging attracts exactly the right companies. Worth every penny.',
+    initials: 'AS',
+    name: 'Amanda Stevens',
+    role: 'Certified EOS Implementer, Austin'
+  }
+];
+---
+
+<section id="testimonial-section" class="testimonial-section">
+  <div class="container">
+    <h2 class="section-title">EOS Implementers Breaking Free</h2>
+    <div class="testimonial-grid">
+      {testimonials.map(testimonial => (
+        <div class="testimonial">
+          <p class="quote">"{testimonial.quote}"</p>
+          <div class="author">
+            <div class="author-avatar">{testimonial.initials}</div>
+            <div class="author-info">
+              <div class="author-name">{testimonial.name}</div>
+              <div class="author-role">{testimonial.role}</div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonial-section {
+    padding: 80px 0;
+    background: var(--navy-blue);
+    color: var(--crisp-white);
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 50px;
+    color: var(--crisp-white);
+  }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+  .testimonial {
+    background: rgba(0, 17, 31, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(26, 140, 183, 0.2);
+    padding: 30px;
+    border-radius: var(--radius-xl);
+    transition: all 0.3s ease;
+  }
+
+  .testimonial:hover {
+    border-color: var(--azure-blue);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-5px);
+  }
+
+  .quote {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-style: italic;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .author {
+    display: flex;
+    align-items: center;
+  }
+
+  .author-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(90deg, var(--azure-blue), var(--sky-blue));
+    border-radius: 50%;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-family: var(--font-heading);
+    color: var(--dark-navy);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .author-info {
+    flex: 1;
+  }
+
+  .author-name {
+    font-family: var(--font-body);
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--crisp-white);
+  }
+
+  .author-role {
+    font-family: var(--font-body);
+    font-size: 14px;
+    opacity: 0.8;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  @media (max-width: 768px) {
+    .testimonial-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

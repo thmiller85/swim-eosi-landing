@@ -1,0 +1,118 @@
+---
+interface Props {
+  title?: string;
+  subtitle?: string;
+  primaryButtonText?: string;
+  secondaryButtonText?: string;
+  primaryButtonLink?: string;
+  secondaryButtonLink?: string;
+}
+
+const {
+  title = 'Stop Struggling. Start Scaling.',
+  subtitle = 'Join 147+ EOS Implementers who\'ve transformed their business development',
+  primaryButtonText = 'Get Your First 10 Leads - 50% Off First Month',
+  secondaryButtonText = 'See a Demo First',
+  primaryButtonLink = '#',
+  secondaryButtonLink = '#'
+} = Astro.props;
+---
+
+<section class="cta-section" id="cta">
+  <div class="container">
+    <h2 class="cta-title">{title}</h2>
+    <p class="cta-subtitle">{subtitle}</p>
+    <div class="cta-buttons">
+      <a href={primaryButtonLink} class="cta-primary">{primaryButtonText}</a>
+      <a href={secondaryButtonLink} class="cta-secondary">{secondaryButtonText}</a>
+    </div>
+    <p class="cta-guarantee">🔒 90-Day Money-Back Guarantee | No Setup Fees | Cancel Anytime</p>
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    padding: 100px 0;
+    background: linear-gradient(135deg, var(--deep-ocean-blue) 0%, var(--azure-blue) 100%);
+    text-align: center;
+    color: var(--crisp-white);
+  }
+
+  .cta-title {
+    font-family: var(--font-heading);
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .cta-subtitle {
+    font-family: var(--font-body);
+    font-size: 20px;
+    margin-bottom: 40px;
+    opacity: 0.95;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cta-primary {
+    background: var(--sky-blue);
+    color: var(--dark-navy);
+    padding: 18px 40px;
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    display: inline-block;
+    box-shadow: var(--shadow-glow-highlight);
+  }
+
+  .cta-primary:hover {
+    transform: translateY(-3px);
+    background: hsl(193, 85%, 55%);
+    box-shadow: 0 20px 40px rgba(75, 203, 242, 0.4);
+  }
+
+  .cta-secondary {
+    background: transparent;
+    color: var(--crisp-white);
+    padding: 18px 40px;
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+    border: 2px solid var(--crisp-white);
+    transition: all 0.3s ease;
+    display: inline-block;
+  }
+
+  .cta-secondary:hover {
+    background: var(--crisp-white);
+    color: var(--deep-ocean-blue);
+  }
+
+  .cta-guarantee {
+    font-family: var(--font-body);
+    margin-top: 30px;
+    font-size: 16px;
+    opacity: 0.9;
+  }
+
+  @media (max-width: 768px) {
+    .cta-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cta-primary,
+    .cta-secondary {
+      width: 100%;
+      max-width: 350px;
+    }
+  }
+</style>

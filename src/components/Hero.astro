@@ -1,0 +1,83 @@
+---
+import PainPoints from './PainPoints.astro';
+
+interface Props {
+  painHeader?: string;
+  title: string;
+  subtitle: string;
+  showPainPoints?: boolean;
+}
+
+const {
+  painHeader = 'The Problem We Solve',
+  title,
+  subtitle,
+  showPainPoints = true
+} = Astro.props;
+---
+
+<section id="hero" class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="pain-header">{painHeader}</div>
+        <h1 set:html={title} />
+        <p class="hero-subtitle">{subtitle}</p>
+      </div>
+      {showPainPoints && <PainPoints />}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 80px 0;
+    background: linear-gradient(-45deg, var(--deep-ocean-blue), var(--dark-navy), var(--navy-blue), var(--deep-ocean-blue));
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .pain-header {
+    font-family: var(--font-body);
+    font-size: 18px;
+    color: var(--sky-blue);
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  h1 {
+    font-family: var(--font-heading);
+    font-size: 48px;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    color: var(--crisp-white);
+    font-weight: 700;
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-body);
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    h1 {
+      font-size: 32px;
+    }
+  }
+</style>

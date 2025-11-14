@@ -1,0 +1,107 @@
+---
+const painPoints = [
+  {
+    icon: '😫',
+    title: 'The Networking Nightmare',
+    description: 'Another Chamber event. Another stack of business cards. Zero qualified leads.'
+  },
+  {
+    icon: '📞',
+    title: 'Cold Calling Hell',
+    description: '100 calls, 3 conversations, 0 appointments. Your expertise deserves better.'
+  },
+  {
+    icon: '⏰',
+    title: 'The Time Trap',
+    description: '20+ hours weekly on business development instead of serving clients.'
+  },
+  {
+    icon: '💸',
+    title: 'Revenue Rollercoaster',
+    description: 'Feast or famine cycles. No predictable pipeline. Constant stress.'
+  },
+  {
+    icon: '🎯',
+    title: 'Wrong-Fit Clients',
+    description: 'Taking anyone who says yes instead of ideal clients who value EOS.'
+  }
+];
+---
+
+<div class="pain-points">
+  <h3>Sound Familiar?</h3>
+  <ul class="pain-list">
+    {painPoints.map(point => (
+      <li class="pain-item">
+        <span class="pain-icon">{point.icon}</span>
+        <div class="pain-text">
+          <div class="pain-title">{point.title}</div>
+          <div class="pain-desc">{point.description}</div>
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .pain-points {
+    background: rgba(0, 17, 31, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(26, 140, 183, 0.2);
+    padding: 40px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+  }
+
+  h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: var(--crisp-white);
+  }
+
+  .pain-list {
+    list-style: none;
+  }
+
+  .pain-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(26, 140, 183, 0.1);
+    border-left: 4px solid var(--sky-blue);
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease;
+  }
+
+  .pain-item:hover {
+    background: rgba(26, 140, 183, 0.15);
+    transform: translateX(5px);
+  }
+
+  .pain-icon {
+    font-size: 24px;
+    margin-right: 15px;
+  }
+
+  .pain-text {
+    flex: 1;
+  }
+
+  .pain-title {
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--crisp-white);
+    margin-bottom: 5px;
+  }
+
+  .pain-desc {
+    font-family: var(--font-body);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+</style>

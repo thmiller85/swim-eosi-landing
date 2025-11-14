@@ -1,0 +1,31 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-content">
+    <p>&copy; {currentYear} SWiM AI - The Lead Generation Partner for EOS Implementers</p>
+    <p class="disclaimer">Not affiliated with EOS Worldwide.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: 40px 0;
+    background: var(--dark-navy);
+    color: var(--crisp-white);
+    text-align: center;
+    border-top: 1px solid rgba(26, 140, 183, 0.2);
+  }
+
+  .footer-content p {
+    font-family: var(--font-body);
+    margin: 0;
+  }
+
+  .disclaimer {
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.7;
+  }
+</style>
