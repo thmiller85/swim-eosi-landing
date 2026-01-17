@@ -3,18 +3,14 @@ interface Props {
   title?: string;
   subtitle?: string;
   primaryButtonText?: string;
-  secondaryButtonText?: string;
   primaryButtonLink?: string;
-  secondaryButtonLink?: string;
 }
 
 const {
   title = 'Stop Struggling. Start Scaling.',
-  subtitle = 'Join 147+ EOS Implementers who\'ve transformed their business development',
-  primaryButtonText = 'Get Your First 10 Leads - 50% Off First Month',
-  secondaryButtonText = 'See a Demo First',
-  primaryButtonLink = '#',
-  secondaryButtonLink = '#'
+  subtitle = 'Join other EOS Implementers who\'ve transformed their business development',
+  primaryButtonText = 'Book Your Proof Session',
+  primaryButtonLink = '#'
 } = Astro.props;
 ---
 
@@ -22,11 +18,8 @@ const {
   <div class="container">
     <h2 class="cta-title">{title}</h2>
     <p class="cta-subtitle">{subtitle}</p>
-    <div class="cta-buttons">
-      <a href={primaryButtonLink} class="cta-primary">{primaryButtonText}</a>
-      <a href={secondaryButtonLink} class="cta-secondary">{secondaryButtonText}</a>
-    </div>
-    <p class="cta-guarantee">🔒 90-Day Money-Back Guarantee | No Setup Fees | Cancel Anytime</p>
+    <a href={primaryButtonLink} class="cta-primary">{primaryButtonText}</a>
+    <p class="cta-guarantee">🔒 See it work before you sign | No Setup Fees | Cancel Anytime</p>
   </div>
 </section>
 
@@ -52,13 +45,6 @@ const {
     opacity: 0.95;
   }
 
-  .cta-buttons {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
   .cta-primary {
     background: var(--sky-blue);
     color: var(--dark-navy);
@@ -78,24 +64,6 @@ const {
     box-shadow: 0 20px 40px rgba(75, 203, 242, 0.4);
   }
 
-  .cta-secondary {
-    background: transparent;
-    color: var(--crisp-white);
-    padding: 18px 40px;
-    border-radius: var(--radius-lg);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 18px;
-    border: 2px solid var(--crisp-white);
-    transition: all 0.3s ease;
-    display: inline-block;
-  }
-
-  .cta-secondary:hover {
-    background: var(--crisp-white);
-    color: var(--deep-ocean-blue);
-  }
-
   .cta-guarantee {
     font-family: var(--font-body);
     margin-top: 30px;
@@ -104,13 +72,7 @@ const {
   }
 
   @media (max-width: 768px) {
-    .cta-buttons {
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .cta-primary,
-    .cta-secondary {
+    .cta-primary {
       width: 100%;
       max-width: 350px;
     }
